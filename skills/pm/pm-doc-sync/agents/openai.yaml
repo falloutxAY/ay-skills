@@ -1,0 +1,5 @@
+interface:
+  display_name: PM Doc Sync
+  short_description: Propagate any Decision Change across the owning Proposal/PRD, Agent-Facing Docs, and User-Facing Docs.
+policy:
+  allow_implicit_invocation: true

@@ -9,6 +9,7 @@
   "license": "MIT",
   "skills": [
     "./skills/pm/pm-craft",
+    "./skills/pm/pm-doc-sync",
     "./skills/pm/setup-ay-skills"
   ]
 }
