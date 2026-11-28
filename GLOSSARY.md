@@ -83,3 +83,59 @@ _Avoid_: Prompt doc, AI doc
 **User-Facing Doc**:
 A Linked Artifact consumed by end users or customers, such as product documentation, release notes, onboarding guides, or UX copy.
 _Avoid_: Customer doc, help doc, marketing doc
+
+## Context & Lifecycle
+
+**Context Source**:
+A configured or ad-hoc origin of product evidence or history (chat, email, meeting notes, documents, trackers, or local ledgers) with an explicit trust tier and read/write boundary.
+_Avoid_: Data source, tool, channel, input
+
+**Context State**:
+An orthogonal lifecycle marker (`Current`, `Stale`, `Superseded`, or `Retired`) indicating whether an artifact, decision, or source still reflects active truth, independent of its epistemic state (`Evidence-Backed`, `Hypothesis`, `Contested`).
+_Avoid_: Doc status, freshness, validity
+
+**Current**:
+A Context State indicating an artifact, decision, or commitment is active, authoritative truth.
+_Avoid_: Active, live, latest, valid
+
+**Stale**:
+A Context State explicitly marked when an artifact or source requires re-verification before being relied upon, without yet being replaced or retired.
+_Avoid_: Outdated, old, unverified, expired
+
+**Superseded**:
+A Context State explicitly marked when an artifact or decision has been replaced by a newer canonical artifact or Decision Record, requiring a pointer to its replacement.
+_Avoid_: Replaced, old version, deprecated, archived
+
+**Retired**:
+A Context State explicitly marked when an artifact, bet, constraint, or commitment is no longer required and has no direct replacement, requiring a brief reason and date.
+_Avoid_: No longer required, obsolete, deprecated, dead, dropped
+
+**Tombstone**:
+An explicit `Superseded` or `Retired` marker—recorded either as top-of-document metadata/banner on writable Markdown or as a pointer entry in a Decision Ledger for read-only external sources—preventing agents from citing replaced or retired context as `Current`.
+_Avoid_: Deprecation notice, archive tag, deletion note
+
+## PM Ops & Archaeology
+
+**Decision Record**:
+A durable archaeology entry capturing what was decided, why, when, who owned it, supporting Context Sources, and its supersession chain; distinct from a Decision Change, which is a delta event modifying an active Proposal or PRD and triggering holistic doc sync.
+_Avoid_: Meeting note, ADR (for product/ops decisions), decision log entry
+
+**Decision Ledger**:
+An optional, lightweight, user-owned Markdown index of Decision Records and external Tombstones used to track decision history and supersession across writable and read-only Context Sources.
+_Avoid_: Decision DB, wiki log, changelog
+
+**Action Item**:
+A concrete, assignable execution task with an owner and expected outcome or due window; distinct from an Open Ask, which seeks an answer or decision rather than execution.
+_Avoid_: Todo, task, follow-up (when ambiguous), work item
+
+**Open Ask**:
+An unanswered question, request for input, or pending decision directed to a specific person or team that is blocking or informing PM work; distinct from an inbound Top-Down Ask (a Signal) and an Action Item (execution work).
+_Avoid_: Question, ping, follow-up (when ambiguous), action item
+
+**Dependency**:
+A cross-team, technical, or external commitment that another deliverable or milestone relies on, with explicit direction (upstream blocker vs. downstream consumer), owner, and status.
+_Avoid_: Blocker (as umbrella), risk, link, handoff
+
+**Stakeholder Brief**:
+A Markdown-native, BLUF-formatted communication artifact (status update, executive read-out, leadership brief, or alignment summary) optionally paired with a structured handoff outline for native Office or canvas tools.
+_Avoid_: Deck, status email, report, newsletter
