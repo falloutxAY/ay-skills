@@ -28,5 +28,8 @@ jobs:
       - name: Tier 1 Repository & Plugin Validation
         run: npm run validate
 
+      - name: Tier 2 Eval Fixture Validation
+        run: npm run eval:check
+
       - name: Validator Test Suite
         run: npm test

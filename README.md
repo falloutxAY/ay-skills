@@ -64,6 +64,10 @@ Future workflow areas extend `ay-skills` additively without restructuring `skill
 ```bash
 npm run validate       # Single-entry Tier 1 deterministic CI validation
 npm run check-version  # Verify package.json and .claude-plugin/plugin.json version parity
+npm run eval:list      # List Tier 2 behavioral eval scenarios (filter with --skill <name>)
+npm run eval:check     # Validate Tier 2 behavioral eval fixture schemas
 npm run typecheck      # TypeScript check across scripts/ and test/
-npm test               # Automated validator & version-sync test suite
+npm test               # Automated validator, version-sync & eval-harness test suite
 ```
+
+See [`evals/README.md`](evals/README.md) for the Tier 2 portable behavioral Agent Eval suite and `/retro` regression-fixture workflow.
