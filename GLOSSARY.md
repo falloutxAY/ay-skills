@@ -124,6 +124,10 @@ _Avoid_: Meeting note, ADR (for product/ops decisions), decision log entry
 An optional, lightweight, user-owned Markdown index of Decision Records and external Tombstones used to track decision history and supersession across writable and read-only Context Sources.
 _Avoid_: Decision DB, wiki log, changelog
 
+**Follow-Up Ledger**:
+An optional, lightweight, user-owned Markdown index of Action Items and Open Asks used to track commitments and pending questions across on-demand PM Ops sessions.
+_Avoid_: Todo list, task tracker, action log
+
 **Action Item**:
 A concrete, assignable execution task with an owner and expected outcome or due window; distinct from an Open Ask, which seeks an answer or decision rather than execution.
 _Avoid_: Todo, task, follow-up (when ambiguous), work item
