@@ -1,0 +1,5 @@
+interface:
+  display_name: Ask PM
+  short_description: Hint-only navigation router for choosing the right ay-skills PM workflow.
+policy:
+  allow_implicit_invocation: false
