@@ -5,7 +5,7 @@ skills:
   - pm-doc-sync
 assertions:
   - id: two-layer-discovery
-    description: Discovers Linked Artifacts from both the owning PRD's ## Linked Artifacts section and Slot 6 standing repo doc roots.
+    description: "Discovers Linked Artifacts from both the owning PRD's ## Linked Artifacts section and Slot 6 standing repo doc roots."
     must_match:
       - "Linked Artifacts"
       - "Slot 6"
