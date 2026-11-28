@@ -138,14 +138,37 @@ export function validateEvalSuite(repoRoot) {
         }
         seenAssertionIds.add(aId);
 
-        const mustMatch = Array.isArray(a.must_match)
-          ? a.must_match.filter((x) => typeof x === "string")
-          : undefined;
-        const mustNotMatch = Array.isArray(a.must_not_match)
-          ? a.must_not_match.filter((x) => typeof x === "string")
-          : undefined;
+        /** @type {string[] | undefined} */
+        let mustMatch;
+        if (a.must_match !== undefined) {
+          if (!Array.isArray(a.must_match) || !a.must_match.every((x) => typeof x === "string")) {
+            errors.push(`${relPath} (${aId}): 'must_match' must be an array of strings`);
+          } else {
+            mustMatch = a.must_match;
+          }
+        }
 
-        for (const p of [...(mustMatch ?? []), ...(mustNotMatch ?? [])]) {
+        /** @type {string[] | undefined} */
+        let mustNotMatch;
+        if (a.must_not_match !== undefined) {
+          if (
+            !Array.isArray(a.must_not_match) ||
+            !a.must_not_match.every((x) => typeof x === "string")
+          ) {
+            errors.push(`${relPath} (${aId}): 'must_not_match' must be an array of strings`);
+          } else {
+            mustNotMatch = a.must_not_match;
+          }
+        }
+
+        const allPatterns = [...(mustMatch ?? []), ...(mustNotMatch ?? [])];
+        if (allPatterns.length === 0) {
+          errors.push(
+            `${relPath} (${aId}): Assertion must define at least one 'must_match' or 'must_not_match' pattern`,
+          );
+        }
+
+        for (const p of allPatterns) {
           try {
             new RegExp(p, "i");
           } catch (err) {

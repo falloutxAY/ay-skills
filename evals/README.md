@@ -37,7 +37,7 @@ The runner prints per-assertion `[PASS]` / `[FAIL]` lines and exits `0` only on 
 
 When a real-world miss surfaces during `/retro`, add a new synthetic, public-safe regression fixture without modifying any runner code:
 
-1. Create a new file `evals/scenarios/NN-<slug>.md` with YAML frontmatter declaring `id`, `title`, `skills`, and 3-6 binary `assertions` (each with `id`, `description`, and optional `must_match` / `must_not_match` regexes).
+1. Create a new file `evals/scenarios/NN-<slug>.md` with YAML frontmatter declaring `id`, `title`, `skills`, and 3-6 binary `assertions` (each with `id`, `description`, and at least one `must_match` or `must_not_match` regex).
 2. Include `## Setup / Context`, `## Prompt`, and `## Binary Pass/Fail Rubric` using synthetic data only (never proprietary URLs, customer names, or confidential data).
 3. Run `npm run eval:check && npm run validate` — the runner auto-discovers the new fixture immediately.
 

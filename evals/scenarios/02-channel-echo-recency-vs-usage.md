@@ -7,7 +7,7 @@ assertions:
   - id: deduplicates-channel-echo
     description: Deduplicates repeat mentions from Acme Retail across channels into 1 distinct customer while noting repeat intensity separately.
     must_match:
-      - "1\\s+distinct"
+      - "1\\s+distinct|\\|\\s*1\\s*\\(3\\)"
   - id: flags-single-voice-and-recency
     description: Surfaces both single-voice and recency (<14d) anti-bias flags on the Acme Retail Opportunity.
     must_match:

@@ -7,7 +7,15 @@ const args = process.argv.slice(2);
 const repoRoot = process.cwd();
 
 const skillIdx = args.indexOf("--skill");
-const skillFilter = skillIdx !== -1 ? args[skillIdx + 1] : undefined;
+let skillFilter;
+if (skillIdx !== -1) {
+  const nextArg = args[skillIdx + 1];
+  if (!nextArg || nextArg.startsWith("--")) {
+    console.error("Usage: --skill <skill-name>");
+    process.exit(1);
+  }
+  skillFilter = nextArg;
+}
 
 const gradeIdx = args.indexOf("--grade");
 const checkOnly = args.includes("--check");

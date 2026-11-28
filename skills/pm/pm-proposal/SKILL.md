@@ -15,7 +15,7 @@ Call the Skill tool twice (one skill per call):
 ## 1. Validate Inputs & Context-Adapter Slots
 
 1. **Upstream evidence (Slots 1-5)**: Accept an Opportunity Brief, weighted `Signals`, or raw notes. If additional evidence is needed, resolve `pm-sources.md` via slot precedence (`.ay-skills.local/` > `docs/pm/` > `~/.config/ay-skills/`) using 3-step graceful degradation (configured adapter -> user-supplied notes/exports -> explicit gap flag in Evidence & Epistemic Status).
-2. **Epistemic challenge (`pm-craft`)**: If the `Customer Scenario` is missing, the ask is an uncorroborated `Top-Down Ask`, or evidence is single-voice / `Contested`, challenge sharply **once** before drafting. On explicit user override, stop arguing, preserve the honest `Epistemic Status` (`Hypothesis` or `Contested`), and record `Accepted Risk / Override`.
+2. **Epistemic challenge (`pm-craft`)**: If the `Customer Scenario` is missing, the `Signal` is an uncorroborated `Top-Down Ask`, or evidence is single-voice / `Contested`, challenge sharply **once** before drafting. On explicit user override, stop arguing, preserve the honest `Epistemic Status` (`Hypothesis` or `Contested`), and record `Accepted Risk / Override`.
 3. **Optional Proposal Template Overlay (Slot 7)**: Resolve `pm-templates.md` via slot precedence. If a Proposal Template Overlay is configured, map its headings/layout while preserving **all 6 non-negotiable Proposal contract sections**. If unconfigured, use [PROPOSAL-TEMPLATE.md](PROPOSAL-TEMPLATE.md).
 
 ## 2. Stress-Test Options & Alignment Boundaries
