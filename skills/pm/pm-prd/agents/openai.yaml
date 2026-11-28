@@ -1,0 +1,5 @@
+interface:
+  display_name: PM PRD
+  short_description: Draft an execution-ready PRD with decision-tied Product Metrics, Agent Evals, and engineering handoff.
+policy:
+  allow_implicit_invocation: false
