@@ -1,0 +1,13 @@
+{
+  "name": "ay-skills",
+  "owner": {
+    "name": "falloutxAY"
+  },
+  "plugins": [
+    {
+      "name": "ay-skills",
+      "source": "./",
+      "description": "Customer-scenario and data-driven Product Management skills suite for Claude Code, Codex, and Copilot CLI/VS Code."
+    }
+  ]
+}

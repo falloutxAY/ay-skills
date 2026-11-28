@@ -1,0 +1,27 @@
+{
+  "name": "ay-skills",
+  "version": "0.1.0",
+  "description": "Customer-scenario and data-driven Product Management skills suite packaged as a cross-harness plugin.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/falloutxAY/ay-skills.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "sync-version": "node scripts/sync-plugin-version.mjs",
+    "check-version": "node scripts/sync-plugin-version.mjs --check",
+    "validate": "node scripts/validate.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "yaml": "^2.7.1"
+  }
+}

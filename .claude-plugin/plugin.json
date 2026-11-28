@@ -1,0 +1,11 @@
+{
+  "name": "ay-skills",
+  "description": "Customer-scenario and data-driven Product Management skills suite for Claude Code, Codex, and Copilot CLI/VS Code.",
+  "version": "0.1.0",
+  "author": {
+    "name": "falloutxAY"
+  },
+  "repository": "https://github.com/falloutxAY/ay-skills",
+  "license": "MIT",
+  "skills": []
+}
