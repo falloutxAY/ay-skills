@@ -1,0 +1,5 @@
+interface:
+  display_name: PM Signals
+  short_description: Normalize multi-channel Signals, strip disguised solutions, deduplicate echo, and weight Opportunities.
+policy:
+  allow_implicit_invocation: false
