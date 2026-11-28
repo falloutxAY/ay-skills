@@ -1,0 +1,5 @@
+interface:
+  display_name: PM Craft
+  short_description: Cross-cutting PM discipline for canonical vocabulary, anti-sycophancy, epistemic honesty, and BLUF writing.
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: Setup ay-skills
+  short_description: Configure the two-tier PM context-adapter seam and wire ## PM skills into repo instructions.
+policy:
+  allow_implicit_invocation: false

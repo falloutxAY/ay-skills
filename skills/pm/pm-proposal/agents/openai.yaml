@@ -1,0 +1,5 @@
+interface:
+  display_name: PM Proposal
+  short_description: Draft a concise 6-section alignment Proposal ending at an explicit Go / No-Go / Pivot gate.
+policy:
+  allow_implicit_invocation: false

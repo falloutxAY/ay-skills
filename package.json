@@ -16,6 +16,8 @@
     "sync-version": "node scripts/sync-plugin-version.mjs",
     "check-version": "node scripts/sync-plugin-version.mjs --check",
     "validate": "node scripts/validate.mjs",
+    "eval:list": "node scripts/eval-runner.mjs",
+    "eval:check": "node scripts/eval-runner.mjs --check",
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.mjs"
   },

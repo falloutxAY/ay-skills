@@ -7,5 +7,13 @@
   },
   "repository": "https://github.com/falloutxAY/ay-skills",
   "license": "MIT",
-  "skills": []
+  "skills": [
+    "./skills/pm/ask-pm",
+    "./skills/pm/pm-craft",
+    "./skills/pm/pm-doc-sync",
+    "./skills/pm/pm-prd",
+    "./skills/pm/pm-proposal",
+    "./skills/pm/pm-signals",
+    "./skills/pm/setup-ay-skills"
+  ]
 }
