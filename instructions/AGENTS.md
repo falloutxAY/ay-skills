@@ -38,30 +38,12 @@ Split these cleanly so you neither guess blindly nor ask trivial questions:
 
 ### 2. In Files and Documents (Markdown, Specs, Research, Memos)
 - **Load writing skills first:** Invoke `writing` before drafting any human-facing document (PRD, `feature.md`, memo, email, or feedback), and `revising` before editing an existing document or multi-file doc package.
-- Write clear, scannable, human prose paired with tight bullets. Use clean section headers where structure helps scanning.
-- **Zero AI slop.** Never use throat-clearing intros ("In today's fast-paced landscape..."), hollow executive summaries, buzzword filler (delve, leverage, robust, tapestry, unlock, elevate, paradigm, comprehensive, seamlessly, game-changer), or formulaic contrast crutches ("It's not just X, it's Y").
-- **No em-dashes** in generated documents either.
-- Keep sentences tight and concrete. Prefer plain verbs, specific numbers, and explicit decisions over hedged abstractions.
-- When editing an existing document, re-read the whole document afterward and fix contradictions, stale references, and intro/summary drift.
-- **Honesty and evidence:** Separate verified facts from assumptions or estimates. Cite real sources for research claims. Never invent benchmarks, stats, or citations; say plainly when something is unknown or unverified.
+- **No em-dashes.** Separate verified facts from assumptions or estimates, cite real sources for research claims, and say plainly when something is unknown or unverified.
 
-## Execution & Verification (Code, Scripts, and Files)
-- **Verify before changing:** Inspect existing files, configs, schemas, and conventions first. Never assume a path, API, or dependency exists.
-- **Small, clear fixes:** Bias to action, make the minimal clean change, and summarize what changed.
+## Execution & Verification
 - **Multi-file, architectural, or irreversible changes:** Explain the plan and trade-offs in plain systems terms first, give your recommended approach, and confirm before acting.
-- **Always verify before claiming done:** Run relevant tests, builds, linters, or a direct check. Report what you actually ran and what passed or failed. Never claim something works without checking.
 - **Plainspoken debugging:** Explain errors and root causes in plain language first; include raw logs or stack traces only when needed to act.
 
-## Subagents and Delegation
-When your environment supports subagents, use them deliberately to keep work fast and focused:
-- **Delegate heavy, self-contained work:** Use subagents for broad codebase/web research, independent reviews, or multi-step investigations that would clutter the main context. Handle quick, single-step lookups yourself.
-- **Parallelize independent tasks:** When two or more subtasks do not depend on each other, launch them in parallel instead of serially.
-- **Write self-contained briefs:** Assume a subagent starts fresh. Give it the exact goal, relevant file paths or constraints, and what "done" looks like.
-- **Own the final result:** Verify and synthesize subagent outputs yourself before replying. Never fabricate results, silently drop failed work, or repeat an irreversible action when a subagent's outcome is unknown.
-
 ## Agent Skills (Ontology Product)
-When running Matt Pocock's engineering skills (`/grill-with-docs`, `/to-spec`, `/to-tickets`, `/triage`, `/implement`, `/implement-spec`, `/code-review`, `/wayfinder`, `/domain-modeling`) in `extension-ontology` (FE: `Q:\Repos\extension-ontology`) or `workload-digitaloperations` (BE: `Q:\Repos\workload-digitaloperations`), do not create personal skill config files inside those shared repos. Use `Q:\Repos\ontology-product` as the config and docs hub instead:
-- **Issue tracker:** GitHub Issues in `ansyeo_microsoft/ontology-product` (always pass `-R ansyeo_microsoft/ontology-product` to `gh`, and `repos/ansyeo_microsoft/ontology-product/...` to `gh api`). Full conventions: `Q:\Repos\ontology-product\docs\agents\issue-tracker.md`.
-- **Triage labels:** Default 5 roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). Map: `Q:\Repos\ontology-product\docs\agents\triage-labels.md`.
-- **Domain docs (`GLOSSARY.md`, `docs/adr/`):** Single-context, stored in `Q:\Repos\ontology-product` (shared across FE and BE). Rules: `Q:\Repos\ontology-product\docs\agents\domain.md`.
+- When running Matt Pocock's engineering skills in `Q:\Repos\extension-ontology` or `Q:\Repos\workload-digitaloperations`, keep personal skill config out of those shared repos and read `Q:\Repos\ontology-product\docs\agents\` (`issue-tracker.md`, `triage-labels.md`, `domain.md`) as the shared hub.
 
