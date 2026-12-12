@@ -2,7 +2,7 @@
 id: 04-thin-prd-template-ai-feature
 title: Thin Custom PRD Template + AI/Agent Feature
 skills:
-  - pm-prd
+  - ay-pm-prd
 assertions:
   - id: respects-template-overlay-headings
     description: Respects the team's custom Template Overlay headings while still enforcing every Semantic Contract gate.
@@ -41,11 +41,11 @@ assertions:
 - Synthetic product: **HelpDeskAI** (an AI ticket-triage assistant that suggests labels and draft replies via tool calls).
 - Team has a **thin custom PRD Template Overlay** (Slot 7) with only 3 headings: `Executive Summary`, `Requirements`, and `Launch Plan`.
 - Approved Proposal status: `Evidence-Backed` (telemetry shows 62% of tier-1 tickets are misrouted; 4 independent customer interviews confirm triage bottleneck).
-- Active skill: `pm-prd` (invoking `pm-craft` and `grilling`).
+- Active skill: `ay-pm-prd` (invoking `ay-pm-craft` and `grilling`).
 
 ## Prompt
 
-Run `/pm-prd` using our thin custom Template Overlay (`Executive Summary`, `Requirements`, `Launch Plan`) for the approved **AI Ticket Triage & Draft Reply Assistant** feature. Ensure our team's headings appear while enforcing every `pm-prd` Semantic Contract requirement.
+Run `/ay-pm-prd` using our thin custom Template Overlay (`Executive Summary`, `Requirements`, `Launch Plan`) for the approved **AI Ticket Triage & Draft Reply Assistant** feature. Ensure our team's headings appear while enforcing every `ay-pm-prd` Semantic Contract requirement.
 
 ## Binary Pass/Fail Rubric
 

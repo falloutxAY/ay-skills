@@ -1,5 +1,5 @@
 ---
-name: setup-ay-skills
+name: ay-setup-skills
 description: Interactively configure the two-tier PM context-adapter seam (sources, doc roots, templates) and wire ## PM skills into repository instructions.
 disable-model-invocation: true
 ---
@@ -40,15 +40,15 @@ Create configuration documents lazily — only write the files for consumers the
 
 Consult [CONFIG-TEMPLATES.md](CONFIG-TEMPLATES.md) for the exact Markdown schemas of the three consumer files:
 
-1. **`pm-sources.md`** (consumed by `pm-signals` and `pm-proposal`) — Slots 1–5:
+1. **`pm-sources.md`** (consumed by `ay-pm-signals` and `ay-pm-proposal`) — Slots 1–5:
    - Slot 1: Customer & Meeting Channels
    - Slot 2: Telemetry & BI
    - Slot 3: Work & Issue Trackers
    - Slot 4: Incident & Support Queues
    - Slot 5: Competitive & External Research
-2. **`pm-docs.md`** (consumed by `pm-doc-sync`) — Slot 6:
+2. **`pm-docs.md`** (consumed by `ay-pm-doc-sync`) — Slot 6:
    - Slot 6: Linked Doc Roots (`Agent-Facing Docs` and `User-Facing Docs`)
-3. **`pm-templates.md`** (consumed by `pm-proposal` and `pm-prd`) — Slot 7:
+3. **`pm-templates.md`** (consumed by `ay-pm-proposal` and `ay-pm-prd`) — Slot 7:
    - Slot 7: Optional Proposal / PRD Template Overlays (heading/layout mappings; never weakens the Semantic Contract)
 
 For every configured slot, declare all three fields explicitly:
@@ -77,15 +77,15 @@ Config resolution precedence per slot: `.ay-skills.local/` (gitignored) > `docs/
 
 ### PM sources
 
-See `docs/pm/pm-sources.md` (when present) for Slots 1-5 (`pm-signals`, `pm-proposal`).
+See `docs/pm/pm-sources.md` (when present) for Slots 1-5 (`ay-pm-signals`, `ay-pm-proposal`).
 
 ### PM docs
 
-See `docs/pm/pm-docs.md` (when present) for Slot 6 Linked Doc Roots (`pm-doc-sync`).
+See `docs/pm/pm-docs.md` (when present) for Slot 6 Linked Doc Roots (`ay-pm-doc-sync`).
 
 ### PM templates
 
-See `docs/pm/pm-templates.md` (when present) for Slot 7 optional Proposal/PRD Template Overlays (`pm-proposal`, `pm-prd`).
+See `docs/pm/pm-templates.md` (when present) for Slot 7 optional Proposal/PRD Template Overlays (`ay-pm-proposal`, `ay-pm-prd`).
 ```
 
 ## 5. Completion Gate & Handoff
@@ -95,4 +95,4 @@ Before finishing setup, verify:
 - [ ] Repository visibility was checked and no private endpoints or internal URLs were written to tracked files in a public repo.
 - [ ] Only requested consumer config files were created, and every configured slot declares Tool / MCP / Private Skill, Scope / Query Guidance, and Read/Write Boundary (`read-only`, `draft-only`, or `write-with-confirm`).
 - [ ] `## PM skills` was added or updated idempotently without modifying any existing `## Agent skills` section, and declares `mattpocock/skills` as a recommended companion plugin.
-- [ ] Hand off directly to the user by recommending `/ask-pm` as the next command so they immediately see which PM workflow skill to invoke next.
+- [ ] Hand off directly to the user by recommending `/ay-ask-pm` as the next command so they immediately see which PM workflow skill to invoke next.

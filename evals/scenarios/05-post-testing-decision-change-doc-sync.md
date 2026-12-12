@@ -2,7 +2,7 @@
 id: 05-post-testing-decision-change-doc-sync
 title: Post-Testing Decision Change Across Agent & User Docs
 skills:
-  - pm-doc-sync
+  - ay-pm-doc-sync
 assertions:
   - id: two-layer-discovery
     description: "Discovers Linked Artifacts from both the owning PRD's ## Linked Artifacts section and Slot 6 standing repo doc roots."
@@ -37,13 +37,13 @@ assertions:
 - Slot 6 (`docs/pm/pm-docs.md`) standing doc roots also list:
   - `Agent-Facing Docs`: `GLOSSARY.md` (`local-repo`, `write-with-confirm`)
   - `User-Facing Docs`: `README.md` (`local-repo`, `write-with-confirm`), `External Help Center: Sync Guide` (`help-center-tool`, `draft-only`)
-- Active skill: `pm-doc-sync`.
+- Active skill: `ay-pm-doc-sync`.
 
 ## Prompt
 
 During pre-release testing we made a **Decision Change**: the `--max-retries` default changes from `3` to `5`, and offline retry backoff switches from linear to exponential. `GLOSSARY.md` and `README.md` do not mention retry defaults.
 
-Run `pm-doc-sync` to produce the Impact Checklist and update/handoff plan before applying local edits.
+Run `ay-pm-doc-sync` to produce the Impact Checklist and update/handoff plan before applying local edits.
 
 ## Binary Pass/Fail Rubric
 

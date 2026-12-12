@@ -51,5 +51,5 @@ Built-in 6-section alignment Proposal template used when Slot 7 (`pm-templates.m
 
 ---
 
-**Decision Gate**: Ready for **Go / No-Go / Pivot**. *(Once Go is approved, run `/pm-prd` to produce the execution-ready PRD.)*
+**Decision Gate**: Ready for **Go / No-Go / Pivot**. *(Once Go is approved, run `/ay-pm-prd` to produce the execution-ready PRD.)*
 ```

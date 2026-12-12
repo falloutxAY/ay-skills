@@ -81,5 +81,5 @@ Built-in execution-ready PRD template used when Slot 7 (`pm-templates.md`) has n
 
 ---
 
-**Engineering Handoff**: Ready for `/to-spec` -> `/to-tickets`. *(Trigger `pm-doc-sync` on any subsequent Decision Change.)*
+**Engineering Handoff**: Ready for `/to-spec` -> `/to-tickets`. *(Trigger `ay-pm-doc-sync` on any subsequent Decision Change.)*
 ```

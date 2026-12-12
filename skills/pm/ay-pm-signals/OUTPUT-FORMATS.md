@@ -1,4 +1,4 @@
-# `pm-signals` Output Formats
+# `ay-pm-signals` Output Formats
 
 Stateless Markdown templates for single-Opportunity synthesis and batch triage. Update an existing Opportunity document in place when provided.
 

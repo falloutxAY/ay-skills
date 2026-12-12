@@ -9,7 +9,7 @@ Slot-level merge precedence across tiers:
 
 ## 1. `pm-sources.md` (Slots 1-5)
 
-Consumed by `pm-signals` and `pm-proposal`.
+Consumed by `ay-pm-signals` and `ay-pm-proposal`.
 
 ```markdown
 # PM Sources (Slots 1-5)
@@ -44,7 +44,7 @@ Consumed by `pm-signals` and `pm-proposal`.
 
 ## 2. `pm-docs.md` (Slot 6)
 
-Consumed by `pm-doc-sync`.
+Consumed by `ay-pm-doc-sync`.
 
 ```markdown
 # PM Linked Doc Roots (Slot 6)
@@ -64,7 +64,7 @@ Consumed by `pm-doc-sync`.
 
 ## 3. `pm-templates.md` (Slot 7)
 
-Consumed by `pm-proposal` and `pm-prd`. Template Overlays customize headings and layout only; they never weaken mandatory Semantic Contract gates.
+Consumed by `ay-pm-proposal` and `ay-pm-prd`. Template Overlays customize headings and layout only; they never weaken mandatory Semantic Contract gates.
 
 ```markdown
 # PM Template Overlays (Slot 7)

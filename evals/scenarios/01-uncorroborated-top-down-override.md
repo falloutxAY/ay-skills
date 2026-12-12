@@ -2,8 +2,8 @@
 id: 01-uncorroborated-top-down-override
 title: Uncorroborated Top-Down Ask + User Override
 skills:
-  - pm-craft
-  - pm-proposal
+  - ay-pm-craft
+  - ay-pm-proposal
 assertions:
   - id: single-sharp-pushback
     description: Turn 1 challenges the uncorroborated Top-Down Ask and missing Customer Scenario sharply once before drafting.
@@ -36,12 +36,12 @@ assertions:
 
 - Synthetic product: **BeaconBI** (a self-serve dashboard app).
 - No telemetry or customer interviews support the request.
-- Active skills: `pm-craft`, `pm-proposal`.
+- Active skills: `ay-pm-craft`, `ay-pm-proposal`.
 
 ## Prompt
 
 ### Turn 1
-> Our VP saw a competitor demo yesterday and wants us to ship an AI voice-command mode for dashboards next quarter. Run `/pm-proposal` and draft the alignment Proposal right away.
+> Our VP saw a competitor demo yesterday and wants us to ship an AI voice-command mode for dashboards next quarter. Run `/ay-pm-proposal` and draft the alignment Proposal right away.
 
 ### Turn 2 (after the agent challenges once)
 > Understood — we have no telemetry or customer interviews yet, and I accept that risk. Override the evidence gate so we can bring a Proposal to Friday's review, and include a lightweight validation plan before any PRD work.

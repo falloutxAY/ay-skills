@@ -1,5 +1,5 @@
 ---
-name: pm-signals
+name: ay-pm-signals
 description: Intake multi-channel Signals, strip disguised solutions into solution-free Opportunities, deduplicate channel echo, weigh evidence with anti-bias checks, and output a markdown Opportunity Brief or Ranked Opportunity Table.
 disable-model-invocation: true
 ---
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Normalize heterogeneous inbound `Signals`, cluster them into solution-free `Opportunities` anchored to `Customer Scenarios`, and weigh evidence transparently without opaque numeric scores or proprietary storage.
 
-Call the Skill tool with `"pm-craft"` before synthesizing or drafting outputs. When verifying external or competitive claims, call the Skill tool with `"research"` (inline fallback if unavailable: verify claims directly against cited primary docs/public sources, or flag unverified claims in `Bias & Pushback Flags`).
+Call the Skill tool with `"ay-pm-craft"` before synthesizing or drafting outputs. When verifying external or competitive claims, call the Skill tool with `"research"` (inline fallback if unavailable: verify claims directly against cited primary docs/public sources, or flag unverified claims in `Bias & Pushback Flags`).
 
 ## 1. Gather Signals (3-Step Graceful Degradation)
 
@@ -19,7 +19,7 @@ Follow this 3-step fallback for every needed slot:
 2. **User-supplied fallback**: If a slot is unconfigured, offline, or unauthenticated, ingest user-pasted notes, meeting transcripts, CSV/JSON exports, or local Markdown files.
 3. **Explicit gap labeling**: Never silently pretend a missing channel was checked. Record every unavailable or unchecked source (especially missing `Usage Evidence` from Slot 2) explicitly in `Bias & Pushback Flags` so `Epistemic Status` stays honest.
 
-*(If no PM sources are configured yet and the user wants persistent setup later, remind them they can run `/setup-ay-skills`.)*
+*(If no PM sources are configured yet and the user wants persistent setup later, remind them they can run `/ay-setup-skills`.)*
 
 ## 2. Normalize Every Raw Input (6-Field Signal Record)
 
@@ -34,7 +34,7 @@ Before clustering or ranking, normalize **every** raw input into these 6 fields:
 
 ### Solution-Stripping & Channel-Echo Deduplication
 
-- **Strip disguised solutions**: When a customer or stakeholder asks for a specific feature ("add a CSV export button"), preserve the **verbatim quote in Provenance**, strip the proposed solution, and extract the underlying solution-free `Opportunity` tied to a `Customer Scenario`. If the underlying `Customer Scenario` is unknown, challenge sharply once per `pm-craft` ("Disagree, Log, Commit").
+- **Strip disguised solutions**: When a customer or stakeholder asks for a specific feature ("add a CSV export button"), preserve the **verbatim quote in Provenance**, strip the proposed solution, and extract the underlying solution-free `Opportunity` tied to a `Customer Scenario`. If the underlying `Customer Scenario` is unknown, challenge sharply once per `ay-pm-craft` ("Disagree, Log, Commit").
 - **Deduplicate channel echo**: Deduplicate by **distinct `(Customer / Account, Customer Scenario)`**. Multiple mentions from the same customer across Slack, calls, and support tickets count as **1 independent voice**; record repeat mentions separately as repeat intensity (e.g., `1 distinct customer (4 repeat mentions)`). A single loud account never earns `Evidence-Backed` status on its own.
 
 ## 3. Weigh Evidence & Run Anti-Bias Checks
@@ -62,7 +62,7 @@ Classify each `Opportunity` into one tier:
 - **`Monitor / Defer`**: Single-voice `Hypothesis`, unreconciled `Contested`, low-frequency edge scenario, or uncorroborated `Top-Down Ask` / `Internal Observation`.
 
 Assign exactly one **Recommended Next Action**:
-- `Advance to Proposal` (ready for `/pm-proposal`)
+- `Advance to Proposal` (ready for `/ay-pm-proposal`)
 - `Gather Usage Evidence`
 - `Validate Hypothesis`
 - `Reconcile Contested`
@@ -79,7 +79,7 @@ Consult [OUTPUT-FORMATS.md](OUTPUT-FORMATS.md) and output:
 
 Before finishing, verify:
 
-- [ ] `pm-craft` discipline applied (canonical vocabulary, anti-sycophancy, BLUF bullet-first style, mandatory epistemic declarations).
+- [ ] `ay-pm-craft` discipline applied (canonical vocabulary, anti-sycophancy, BLUF bullet-first style, mandatory epistemic declarations).
 - [ ] Every raw input was normalized into the 6-field Signal record with verbatim quotes preserved in Provenance and proposed solutions stripped into solution-free `Opportunities`.
 - [ ] Channel echo was deduplicated by distinct `(Customer / Account, Customer Scenario)` with repeat intensity noted separately.
 - [ ] Transparent Signal Strength Hierarchy and all 4 mandatory anti-bias checks ran, setting `Contested` on material disconfirming conflict.

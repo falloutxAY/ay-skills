@@ -1,0 +1,5 @@
+interface:
+  display_name: PRD Engineering Review
+  short_description: Stress-test PRDs, specs, and one-pagers through engineering manager and tech lead lenses before review.
+policy:
+  allow_implicit_invocation: true

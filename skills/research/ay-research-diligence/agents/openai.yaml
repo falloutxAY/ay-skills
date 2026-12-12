@@ -1,0 +1,5 @@
+interface:
+  display_name: Research Diligence
+  short_description: Structured market scans, build-vs-buy evaluations, vendor comparisons, and source-backed research memos.
+policy:
+  allow_implicit_invocation: true

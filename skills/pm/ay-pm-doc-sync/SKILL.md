@@ -1,5 +1,5 @@
 ---
-name: pm-doc-sync
+name: ay-pm-doc-sync
 description: Holistic end-to-end documentation sync triggered by any Decision Change to scope, behavior, metrics, or assumptions from meetings, reviews, or testing. Discovers Linked Artifacts across owning Proposals/PRDs and standing doc roots, emits an exhaustive Impact Checklist, and updates or drafts synchronized Agent-Facing Docs and User-Facing Docs.
 ---
 
@@ -7,7 +7,7 @@ description: Holistic end-to-end documentation sync triggered by any Decision Ch
 
 Propagate every `Decision Change` holistically across the owning `Proposal` or `PRD` and every affected `Agent-Facing Doc` and `User-Facing Doc` so no downstream surface drifts silently.
 
-Call the Skill tool with `"pm-craft"` before drafting product-doc updates so canonical vocabulary, epistemic honesty, and BLUF bullet-first formatting hold across every synced artifact.
+Call the Skill tool with `"ay-pm-craft"` before drafting product-doc updates so canonical vocabulary, epistemic honesty, and BLUF bullet-first formatting hold across every synced artifact.
 
 ## 1. Capture the Decision Change
 
@@ -59,5 +59,5 @@ Before marking doc sync complete, verify:
 - [ ] Both discovery layers ran (owning artifact `## Linked Artifacts` + Slot 6 standing doc roots or local fallback).
 - [ ] Exhaustive Impact Checklist was emitted before edits, covering the owning artifact, every discovered `Agent-Facing Doc`, and every discovered `User-Facing Doc`.
 - [ ] Every unaffected item is explicitly marked `checked — no change`.
-- [ ] Every affected local doc was updated (using `writing-for-agents` for `Agent-Facing Docs` and `pm-craft` for product docs), and every affected external doc has a ready-to-apply delta/handoff respecting its Read/Write boundary.
+- [ ] Every affected local doc was updated (using `writing-for-agents` for `Agent-Facing Docs` and `ay-pm-craft` for product docs), and every affected external doc has a ready-to-apply delta/handoff respecting its Read/Write boundary.
 - [ ] Zero items in the Impact Checklist remain unresolved.

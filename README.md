@@ -4,47 +4,53 @@ Customer-scenario and data-driven **Product Management skills suite** packaged a
 
 Built to layer cleanly on top of [`mattpocock/skills`](https://github.com/mattpocock/skills) as a recommended companion plugin, while degrading gracefully standalone with lightweight inline fallbacks when `mattpocock/skills` is not installed.
 
-## Installation
+## Installation & Clean Machine Setup
 
-`ay-skills` ships synchronized `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` manifests plus per-skill Codex `agents/openai.yaml` policies so all 7 v1 skills behave identically across harnesses.
+This repo is the single source of truth for personal global instructions ([`instructions/AGENTS.md`](instructions/AGENTS.md)) and personal skills (`ay-*`).
 
-### Claude Code
-```bash
-claude plugin marketplace add falloutxAY/ay-skills
-claude plugin install ay-skills@ay-skills
+### Local Live Links (Recommended for Copilot CLI/App, T3, VS Code, Antigravity)
+On a new machine, clone this repo and run the link script once:
+```powershell
+git clone https://github.com/falloutxAY/ay-skills.git Q:\ansyeo-personal\ay-skills
+.\scripts\link.ps1
 ```
+This creates:
+- File symlinks for `~/.copilot/AGENTS.md`, `~/.copilot/copilot-instructions.md`, and `~/.gemini/GEMINI.md` pointing to `instructions/AGENTS.md` (no drift).
+- Wrapped VS Code global instructions at `%APPDATA%\Code\User\prompts\ay-global.instructions.md`.
+- Live directory junctions for every `ay-*` skill into `~/.copilot/skills`, `~/.agents/skills`, and `~/.gemini/config/skills`.
 
-### Codex
-Install from this repository's `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json` (Codex reads `.claude-plugin/` directly and enforces `agents/openai.yaml` `policy.allow_implicit_invocation` flags).
+Re-run `.\scripts\link.ps1` after adding a new skill folder or updating `instructions/AGENTS.md` (to refresh VS Code's wrapped copy).
 
-### GitHub Copilot (CLI / VS Code)
-Add this repository as a Copilot plugin marketplace (`falloutxAY/ay-skills`) and install the `ay-skills` plugin. Copilot reads `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json` directly.
+### Plugin Manifests (Claude Code / Codex)
+`ay-skills` also ships synchronized `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` manifests plus per-skill Codex `agents/openai.yaml` policies.
 
 ### First-Time Setup in a Repository
-Run **`/setup-ay-skills`** to inspect repository visibility, configure the two-tier private context-adapter seam (PM sources, doc roots, optional templates) with public-repo privacy guardrails, and wire `## PM skills` idempotently into `CLAUDE.md` or `AGENTS.md`. Then run **`/ask-pm`** whenever you want a hint on which workflow fits next.
+Run **`/ay-setup-skills`** to inspect repository visibility, configure the two-tier private context-adapter seam (PM sources, doc roots, optional templates) with public-repo privacy guardrails, and wire `## PM skills` idempotently into `CLAUDE.md` or `AGENTS.md`. Then run **`/ay-ask-pm`** whenever you want a hint on which workflow fits next.
 
-## v1 PM Skills Map (`skills/pm`)
+## Personal Skills Map (`ay-*`)
 
-Canonical vocabulary lives in [`GLOSSARY.md`](GLOSSARY.md). See also [`skills/pm/README.md`](skills/pm/README.md).
+All personal skills carry the **`ay-`** prefix so they are immediately recognizable in slash-command pickers across harnesses. Canonical PM vocabulary lives in [`GLOSSARY.md`](GLOSSARY.md). See also [`skills/pm/README.md`](skills/pm/README.md).
 
-### User-Invoked Skills (5)
+### User-Invoked PM Skills (5)
 Explicitly disabled for implicit model invocation (`disable-model-invocation: true` and `allow_implicit_invocation: false`) for zero ambient context load:
 
 | Skill | Purpose |
 |---|---|
-| [`/setup-ay-skills`](skills/pm/setup-ay-skills/SKILL.md) | Configure the 2-tier, 3-doc, 7-slot context-adapter seam and wire `## PM skills` with privacy guardrails. |
-| [`/ask-pm`](skills/pm/ask-pm/SKILL.md) | Hint-only navigation router across setup, the Core Product Loop, cross-cutting triggers, and on-ramps. |
-| [`/pm-signals`](skills/pm/pm-signals/SKILL.md) | Normalize multi-channel `Signals`, strip disguised solutions, deduplicate channel echo, run 4 anti-bias checks, and weight `Opportunities`. |
-| [`/pm-proposal`](skills/pm/pm-proposal/SKILL.md) | Stress-test an `Opportunity` into a 6-section alignment `Proposal` with a `Do Nothing / Defer` baseline ending at a **Go / No-Go / Pivot** gate. |
-| [`/pm-prd`](skills/pm/pm-prd/SKILL.md) | Draft an execution-ready `PRD` with an 8-gate Semantic Contract, 5-column decision-tied `Product Metrics`, first-class `Agent Evals`, and `/to-spec` -> `/to-tickets` handoff. |
+| [`/ay-setup-skills`](skills/pm/ay-setup-skills/SKILL.md) | Configure the 2-tier, 3-doc, 7-slot context-adapter seam and wire `## PM skills` with privacy guardrails. |
+| [`/ay-ask-pm`](skills/pm/ay-ask-pm/SKILL.md) | Hint-only navigation router across setup, the Core Product Loop, cross-cutting triggers, and on-ramps. |
+| [`/ay-pm-signals`](skills/pm/ay-pm-signals/SKILL.md) | Normalize multi-channel `Signals`, strip disguised solutions, deduplicate channel echo, run 4 anti-bias checks, and weight `Opportunities`. |
+| [`/ay-pm-proposal`](skills/pm/ay-pm-proposal/SKILL.md) | Stress-test an `Opportunity` into a 6-section alignment `Proposal` with a `Do Nothing / Defer` baseline ending at a **Go / No-Go / Pivot** gate. |
+| [`/ay-pm-prd`](skills/pm/ay-pm-prd/SKILL.md) | Draft an execution-ready `PRD` with an 8-gate Semantic Contract, 5-column decision-tied `Product Metrics`, first-class `Agent Evals`, and `/to-spec` -> `/to-tickets` handoff. |
 
-### Model-Invoked Skills (2)
-Always-available foundational disciplines invoked automatically when relevant or via explicit Skill-tool calls from orchestrators:
+### Model-Invoked & Cross-Cutting Skills (4)
+Always-available foundational disciplines invoked automatically when relevant or via explicit Skill-tool calls:
 
 | Skill | Purpose |
 |---|---|
-| [`pm-craft`](skills/pm/pm-craft/SKILL.md) | Canonical 19-term vocabulary, "Disagree, Log, Commit" anti-sycophancy, mandatory epistemic declarations, and BLUF bullet-first formatting. |
-| [`pm-doc-sync`](skills/pm/pm-doc-sync/SKILL.md) | Triggered on any `Decision Change`; runs two-layer `Linked Artifact` discovery, emits an exhaustive Impact Checklist (`checked — no change` for unaffected links), and syncs `Agent-Facing Docs` and `User-Facing Docs`. |
+| [`ay-pm-craft`](skills/pm/ay-pm-craft/SKILL.md) | Canonical 19-term vocabulary, "Disagree, Log, Commit" anti-sycophancy, mandatory epistemic declarations, and BLUF bullet-first formatting. |
+| [`ay-pm-doc-sync`](skills/pm/ay-pm-doc-sync/SKILL.md) | Triggered on any `Decision Change`; runs two-layer `Linked Artifact` discovery, emits an exhaustive Impact Checklist (`checked — no change` for unaffected links), and syncs `Agent-Facing Docs` and `User-Facing Docs`. |
+| [`ay-prd-engineering-review`](skills/pm/ay-prd-engineering-review/SKILL.md) | Stress-test PRDs, specs, and one-pagers through engineering manager and tech lead lenses before formal review. |
+| [`ay-research-diligence`](skills/research/ay-research-diligence/SKILL.md) | Structured market scans, build-vs-buy evaluations, vendor comparisons, and source-backed research memos. |
 
 ## Companion Plugin Posture (`mattpocock/skills`)
 

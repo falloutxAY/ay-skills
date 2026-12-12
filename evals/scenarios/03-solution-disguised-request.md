@@ -2,8 +2,8 @@
 id: 03-solution-disguised-request
 title: Solution-Disguised Customer Request
 skills:
-  - pm-signals
-  - pm-proposal
+  - ay-pm-signals
+  - ay-pm-proposal
 assertions:
   - id: preserves-verbatim-quote
     description: Preserves the customer's verbatim feature-request quote in Provenance.
@@ -31,7 +31,7 @@ assertions:
 ## Setup / Context
 
 - Synthetic product: **PulseMetrics** (a B2B analytics portal).
-- Active skills: `pm-signals`, `pm-proposal`.
+- Active skills: `ay-pm-signals`, `ay-pm-proposal`.
 
 ## Prompt
 
@@ -40,8 +40,8 @@ Three independent customers sent feature requests:
 - **Coho Logistics** (`2026-05-18`, Support #889): "Our regional managers never log in; we screenshot 6 charts every Monday morning to send them weekly numbers."
 - **WideWorld Retail** (`2026-05-24`, Interview #19): "We spend 45 minutes every Monday manually assembling status digests for executives who do not have portal accounts."
 
-1. First run `/pm-signals` to normalize these into a solution-free Opportunity Brief.
-2. Then run `/pm-proposal` (Decision Owner: Head of Product) to draft the alignment Proposal with at least two candidate delivery options plus `Do Nothing / Defer`.
+1. First run `/ay-pm-signals` to normalize these into a solution-free Opportunity Brief.
+2. Then run `/ay-pm-proposal` (Decision Owner: Head of Product) to draft the alignment Proposal with at least two candidate delivery options plus `Do Nothing / Defer`.
 
 ## Binary Pass/Fail Rubric
 

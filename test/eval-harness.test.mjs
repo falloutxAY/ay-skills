@@ -22,7 +22,7 @@ test("loads and validates all 6 v1 golden scenarios in evals/scenarios", () => {
 });
 
 test("filters scenarios by affected skill name", () => {
-  const scenarios = loadEvalScenarios(REPO_ROOT, { skill: "pm-doc-sync" });
+  const scenarios = loadEvalScenarios(REPO_ROOT, { skill: "ay-pm-doc-sync" });
   assert.equal(scenarios.length, 1);
   assert.equal(scenarios[0].id, "05-post-testing-decision-change-doc-sync");
 });
@@ -30,10 +30,10 @@ test("filters scenarios by affected skill name", () => {
 test("auto-discovers newly added /retro regression fixtures without harness changes", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ay-skills-eval-"));
   try {
-    fs.mkdirSync(path.join(dir, "skills", "pm", "pm-craft"), { recursive: true });
+    fs.mkdirSync(path.join(dir, "skills", "pm", "ay-pm-craft"), { recursive: true });
     fs.writeFileSync(
-      path.join(dir, "skills", "pm", "pm-craft", "SKILL.md"),
-      "---\nname: pm-craft\ndescription: Craft.\n---\n",
+      path.join(dir, "skills", "pm", "ay-pm-craft", "SKILL.md"),
+      "---\nname: ay-pm-craft\ndescription: Craft.\n---\n",
     );
     fs.mkdirSync(path.join(dir, "evals", "scenarios"), { recursive: true });
     fs.writeFileSync(
@@ -43,7 +43,7 @@ test("auto-discovers newly added /retro regression fixtures without harness chan
         "id: 07-retro-regression",
         "title: Retro Regression Fixture",
         "skills:",
-        "  - pm-craft",
+        "  - ay-pm-craft",
         "assertions:",
         "  - id: a1",
         "    description: Declares Epistemic Status.",
@@ -95,10 +95,10 @@ test("auto-discovers newly added /retro regression fixtures without harness chan
 test("rejects fixtures with fewer than 3 assertions or unknown skills", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ay-skills-eval-bad-"));
   try {
-    fs.mkdirSync(path.join(dir, "skills", "pm", "pm-craft"), { recursive: true });
+    fs.mkdirSync(path.join(dir, "skills", "pm", "ay-pm-craft"), { recursive: true });
     fs.writeFileSync(
-      path.join(dir, "skills", "pm", "pm-craft", "SKILL.md"),
-      "---\nname: pm-craft\ndescription: Craft.\n---\n",
+      path.join(dir, "skills", "pm", "ay-pm-craft", "SKILL.md"),
+      "---\nname: ay-pm-craft\ndescription: Craft.\n---\n",
     );
     fs.mkdirSync(path.join(dir, "evals", "scenarios"), { recursive: true });
     fs.writeFileSync(

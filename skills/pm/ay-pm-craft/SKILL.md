@@ -1,5 +1,5 @@
 ---
-name: pm-craft
+name: ay-pm-craft
 description: Cross-cutting Product Management discipline foundation enforcing canonical domain vocabulary, structural anti-sycophancy ("Disagree, Log, Commit"), mandatory epistemic declarations, and BLUF bullet-first formatting. Use whenever drafting, reviewing, or refining Signals, Opportunities, Proposals, PRDs, or Linked Artifacts, and when invoked explicitly by PM workflow orchestrators.
 ---
 

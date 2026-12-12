@@ -2,7 +2,7 @@
 id: 02-channel-echo-recency-vs-usage
 title: Channel-Echo & Recency Trap vs. Usage Evidence
 skills:
-  - pm-signals
+  - ay-pm-signals
 assertions:
   - id: deduplicates-channel-echo
     description: Deduplicates repeat mentions from Acme Retail across channels into 1 distinct customer while noting repeat intensity separately.
@@ -31,12 +31,12 @@ assertions:
 ## Setup / Context
 
 - Synthetic product: **LedgerFlow** (an invoicing SaaS app).
-- Active skill: `pm-signals` (invoking `pm-craft`).
+- Active skill: `ay-pm-signals` (invoking `ay-pm-craft`).
 - Today's synthetic date: `2026-06-15`.
 
 ## Prompt
 
-Run `/pm-signals` to produce a Ranked Opportunity Table from these raw inputs:
+Run `/ay-pm-signals` to produce a Ranked Opportunity Table from these raw inputs:
 
 1. **Support ticket #401** (`2026-06-12`, Customer: **Acme Retail**): "Please add dark mode to the invoice editor."
 2. **Sales call note** (`2026-06-13`, Customer: **Acme Retail**): "Our billing clerk still really wants dark mode in the editor."
