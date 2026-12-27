@@ -42,7 +42,7 @@ Explicitly disabled for implicit model invocation (`disable-model-invocation: tr
 | [`/ay-pm-proposal`](skills/pm/ay-pm-proposal/SKILL.md) | Stress-test an `Opportunity` into a 6-section alignment `Proposal` with a `Do Nothing / Defer` baseline ending at a **Go / No-Go / Pivot** gate. |
 | [`/ay-pm-prd`](skills/pm/ay-pm-prd/SKILL.md) | Draft an execution-ready `PRD` with an 8-gate Semantic Contract, 5-column decision-tied `Product Metrics`, first-class `Agent Evals`, and `/to-spec` -> `/to-tickets` handoff. |
 
-### Model-Invoked & Cross-Cutting Skills (5)
+### Model-Invoked & Cross-Cutting Skills (6)
 Always-available foundational disciplines invoked automatically when relevant or via explicit Skill-tool calls:
 
 | Skill | Purpose |
@@ -52,6 +52,7 @@ Always-available foundational disciplines invoked automatically when relevant or
 | [`ay-pm-doc-sync`](skills/pm/ay-pm-doc-sync/SKILL.md) | Triggered on any `Decision Change`; runs two-layer `Linked Artifact` discovery, emits an exhaustive Impact Checklist (`checked — no change` for unaffected links), and syncs `Agent-Facing Docs` and `User-Facing Docs`. |
 | [`ay-prd-engineering-review`](skills/pm/ay-prd-engineering-review/SKILL.md) | Stress-test PRDs, specs, and one-pagers through engineering manager and tech lead lenses before formal review. |
 | [`ay-research-diligence`](skills/research/ay-research-diligence/SKILL.md) | Structured market scans, build-vs-buy evaluations, vendor comparisons, and source-backed research memos. |
+| [`ay-slides`](skills/presentations/ay-slides/SKILL.md) | Personal and work presentations. Make offline HTML, then export editable PowerPoint from the same file. |
 
 ## Companion Plugin Posture (`mattpocock/skills`)
 

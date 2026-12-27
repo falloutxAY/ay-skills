@@ -1,0 +1,5 @@
+interface:
+  display_name: Slides
+  short_description: Create offline HTML presentations and editable PowerPoint decks for work or personal use.
+policy:
+  allow_implicit_invocation: true

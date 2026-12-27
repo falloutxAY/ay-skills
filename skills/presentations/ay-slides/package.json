@@ -1,0 +1,8 @@
+{
+  "name": "ay-slides",
+  "private": true,
+  "dependencies": {
+    "image-size": "2.0.2",
+    "pptxgenjs": "4.0.1"
+  }
+}

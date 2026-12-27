@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentation</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; font:16px Arial,sans-serif; background:var(--paper); color:var(--ink) }
+main { max-width:min(100%,calc((100dvh - 60px)*16/9)); margin:auto }
+section { position:relative; container-type:inline-size; aspect-ratio:16/9; background:var(--paper); font-family:Arial,sans-serif }
+section>* { position:absolute }
+section:not(.current),[hidden] { display:none }
+.text { display:grid; align-content:center; line-height:1.08; white-space:pre-line; overflow-wrap:anywhere }
+.rule { background:var(--ink) }
+.chart { display:flex; flex-direction:column; justify-content:space-evenly; font-size:1.85cqw }
+.bar { display:grid; grid-template-columns:25% 1fr; align-items:center; gap:2%; height:14% }
+.bar div { display:flex; align-items:center; height:72%; gap:3% }
+.bar i { background:var(--blue); height:100%; flex:none }
+table { table-layout:fixed; border-collapse:collapse; text-align:left; font-size:1.875cqw }
+td,th { padding:0 .8cqw 0 0; border-top:1px solid var(--muted); overflow-wrap:anywhere }
+th { color:var(--blue) }
+nav { display:flex; flex-wrap:wrap; gap:5px; justify-content:center; align-items:center; padding:8px }
+button { font:inherit; padding:7px; background:none; color:inherit; border:1px solid transparent; cursor:pointer }
+button:hover,button:focus-visible { border-color:currentColor }
+aside { max-width:65ch; margin:12px auto; padding:12px; white-space:pre-line }
+main.overview { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr)); gap:18px; padding:16px; max-width:none }
+main.overview section { display:block; outline:1px solid var(--muted); cursor:pointer }
+main.overview section:is(:focus,.current) { outline:3px solid var(--blue) }
+:fullscreen main { max-width:min(100%,calc(100dvh*16/9)) }
+:fullscreen nav,:fullscreen aside { display:none }
+@media screen and (max-width:600px) and (orientation:portrait) {
+  main:not(.overview) { max-width:none }
+  main:not(.overview) section { aspect-ratio:auto; padding:20px }
+  main:not(.overview) section>* { position:static; width:100%!important; height:auto!important; margin:12px 0; font-size:17px!important }
+  main:not(.overview) .text.headline { font-size:30px!important }
+  main:not(.overview) .text.number { font-size:56px!important }
+  main:not(.overview) .rule { display:none }
+  main:not(.overview) .bar { min-height:48px; overflow-wrap:anywhere }
+  main:not(.overview) .bar div { height:22px }
+  main:not(.overview) :is(td,th) { padding:8px 4px; font-size:14px }
+}
+@page { size: 13.333333in 7.5in; margin:0 }
+@media print {
+  main,main.overview { display:block; max-width:none; padding:0 }
+  main section,main.overview section { display:block!important; outline:none!important; break-after:page; print-color-adjust:exact }
+  nav,aside { display:none }
+}
+</style>
+<main></main>
+<nav aria-label="Presentation">
+  <button id="back">Previous</button><output aria-live="polite"></output><button id="next">Next</button>
+  <button id="overview">Overview</button><button id="notes">Notes</button>
+  <button id="theme"></button><button id="full">Fullscreen</button><button id="print">Print / PDF</button>
+</nav>
+<aside hidden></aside>
+<script id="ay-slides" type="application/json">/*DATA*/</script>
+<script>
+const get=selector=>document.querySelector(selector);
+const {slides,pages,palettes,dark}=JSON.parse(get('#ay-slides').textContent);
+const colors=palettes[Number(dark)];
+const main=get('main'), keys=['paper','ink','blue','muted'];
+document.title=slides[0].title;
+let index=0, night=dark;
+function theme(){
+  const palette=palettes[Number(night)];
+  keys.forEach((key,j)=>document.body.style.setProperty('--'+key,'#'+palette[j]));
+  get('#theme').textContent=night?'Light':'Dark';
+}
+function child(parent,tag,value){
+  const node=document.createElement(tag);
+  if(value!==undefined) node.textContent=value;
+  parent.append(node);
+  return node;
+}
+pages.forEach((items,n)=>{
+  const s=slides[n], page=child(main,'section');
+  page.setAttribute('aria-label',s.title);
+  page.tabIndex=0;
+  page.onclick=()=>{if(main.classList.contains('overview')) show(n)};
+  page.onkeydown=e=>{if(e.key==='Enter')show(n)};
+  for(const i of items){
+    const el=child(page,i.type==='image'?'img':i.type==='table'?'table':'div');
+    el.className=i.type;
+    Object.assign(el.style,{left:i.x/12.8+'%',top:i.y/7.2+'%',width:i.w/12.8+'%',height:i.h/7.2+'%'});
+    if(i.type==='text'){
+      el.textContent=i.str;
+      if(i.str===s.title) el.classList.add('headline');
+      if(i.str===s.value) el.classList.add('number');
+      Object.assign(el.style,{fontFamily:i.serif?'Georgia,serif':'Arial,sans-serif',
+        fontSize:i.size/12.8+'cqw',fontWeight:i.bold?'bold':'normal',fontStyle:i.italic?'italic':'normal',
+        textAlign:i.align||'left',color:`var(--${keys[colors.indexOf(i.color)]})`});
+    } else if(i.type==='image'){
+      el.src=s.image; el.alt=s.alt; el.style.objectFit=i.cover?'cover':'contain';
+    } else if(i.type==='chart'){
+      s.values.forEach((value,j)=>{
+        const row=child(el,'div'); row.className='bar';
+        child(row,'span',s.labels[j]);
+        const track=child(row,'div');
+        child(track,'i').style.width=70*value/Math.max(...s.values)+'%';
+        child(track,'b',value);
+      });
+    } else if(i.type==='table'){
+      s.rows.forEach((row,r)=>{
+        const tr=el.insertRow();
+        tr.style.height=100/s.rows.length+'%';
+        row.forEach(v=>child(tr,r?'td':'th',v));
+      });
+    }
+  }
+});
+function show(n){
+  index=Math.max(0,Math.min(slides.length-1,n));
+  main.classList.remove('overview');
+  [...main.children].forEach((page,j)=>page.classList.toggle('current',index===j));
+  get('output').textContent=`${index+1} / ${slides.length}`;
+  get('aside').textContent=slides[index].notes||'No speaker notes.';
+  window.scrollTo(0,0);
+}
+get('#next').onclick=()=>show(index+1);
+get('#back').onclick=()=>show(index-1);
+get('#overview').onclick=()=>main.classList.toggle('overview');
+get('#notes').onclick=()=>get('aside').toggleAttribute('hidden');
+get('#theme').onclick=()=>{night=!night;theme()};
+get('#full').onclick=()=>document.documentElement.requestFullscreen();
+get('#print').onclick=()=>window.print();
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  switch(e.key){
+    case 'ArrowRight': case 'PageDown': show(index+1); break;
+    case 'ArrowLeft': case 'PageUp': show(index-1); break;
+    case 'Home': show(0); break;
+    case 'End': show(slides.length-1); break;
+    case 'Escape': show(index); break;
+    default: return;
+  }
+  e.preventDefault();
+});
+theme(); show(0);
+</script>
+</html>

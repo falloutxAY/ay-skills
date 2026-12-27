@@ -1,0 +1,40 @@
+{
+  "slides": [
+    {
+      "layout": "cover",
+      "label": "FIELD NOTES   /   SATURDAY",
+      "title": "The early ferry",
+      "body": "A Saturday on the island, before the crowds arrive.",
+      "notes": "This is a fictional trip. All counts and times are illustrative."
+    },
+    {
+      "layout": "chart",
+      "label": "ISLAND CROSSING",
+      "title": "The second boat carries twice as many people.",
+      "body": "Passengers per sailing",
+      "labels": ["7:10", "8:40", "10:10", "11:40"],
+      "values": [48, 96, 132, 114],
+      "source": "Illustrative passenger counts",
+      "notes": "The first two boats carry 48 and 96 passengers."
+    },
+    {
+      "layout": "number",
+      "value": "90 min",
+      "title": "We get a head start on the trail.",
+      "source": "Illustrative timetable. Both crossings take 45 minutes."
+    },
+    {
+      "layout": "table",
+      "label": "SATURDAY",
+      "title": "We can walk the headland before lunch.",
+      "rows": [
+        ["Time", "Stop", "Plan"],
+        ["7:10", "Ferry terminal", "Take the first boat."],
+        ["7:55", "Old harbour", "Get coffee and a map."],
+        ["8:30", "North Head", "Walk the four-mile loop."],
+        ["11:30", "Market pier", "Meet for lunch."]
+      ],
+      "source": "Illustrative itinerary"
+    }
+  ]
+}

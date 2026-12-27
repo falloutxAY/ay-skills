@@ -17,6 +17,7 @@
     "./skills/pm/ay-pm-signals",
     "./skills/pm/ay-prd-engineering-review",
     "./skills/pm/ay-setup-skills",
-    "./skills/research/ay-research-diligence"
+    "./skills/research/ay-research-diligence",
+    "./skills/presentations/ay-slides"
   ]
 }
