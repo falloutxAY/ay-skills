@@ -99,6 +99,43 @@ class CosBoardTests(unittest.TestCase):
         self.assertIn("Active WIP 3/2", html_doc)
         self.assertIn("STALE 16d", html_doc)
 
+    def test_sync_issue_to_project_uses_scoped_user_and_option_id(self):
+        calls = []
+        orig_run_gh = cos_board.run_gh
+
+        def fake_run_gh(args, gh_user):
+            calls.append((gh_user, args))
+            if args[:2] == ["project", "item-add"]:
+                return '{"id": "PVTI_123"}'
+            return ""
+
+        cos_board.run_gh = fake_run_gh
+        try:
+            world_cfg = {
+                "ghUser": "personal_user",
+                "githubProject": {
+                    "number": 4,
+                    "id": "PVT_4",
+                    "url": "https://github.com/users/personal_user/projects/4",
+                    "statusFieldId": "PVTSSF_1",
+                    "statusOptions": {"queued": "OPT_Q"},
+                },
+            }
+            res = cos_board.sync_issue_to_project(
+                world_cfg,
+                "https://github.com/personal_user/beta-app/issues/9",
+                "queued",
+            )
+            self.assertEqual(res["itemId"], "PVTI_123")
+            self.assertEqual(res["column"], "queued")
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(calls[0][0], "personal_user")
+            self.assertEqual(calls[1][0], "personal_user")
+            self.assertIn("OPT_Q", calls[1][1])
+            self.assertIsNone(cos_board.sync_issue_to_project({"ghUser": "personal_user"}, "https://x", "queued"))
+        finally:
+            cos_board.run_gh = orig_run_gh
+
 
 if __name__ == "__main__":
     unittest.main()

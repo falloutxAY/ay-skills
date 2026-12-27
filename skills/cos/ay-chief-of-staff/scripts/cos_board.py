@@ -133,6 +133,38 @@ def cmd_init_labels(cfg: dict, args) -> int:
     return 0
 
 
+def sync_issue_to_project(world_cfg: dict, issue_url: str, status: str) -> dict | None:
+    proj_meta = world_cfg.get("githubProject")
+    if not proj_meta:
+        return None
+    option_id = proj_meta.get("statusOptions", {}).get(status)
+    if not option_id:
+        return None
+    gh_user = world_cfg["ghUser"]
+    raw_item = run_gh(
+        ["project", "item-add", str(proj_meta["number"]), "--owner", gh_user, "--url", issue_url, "--format", "json"],
+        gh_user,
+    )
+    item = json.loads(raw_item)
+    item_id = item["id"]
+    run_gh(
+        [
+            "project",
+            "item-edit",
+            "--project-id",
+            proj_meta["id"],
+            "--id",
+            item_id,
+            "--field-id",
+            proj_meta["statusFieldId"],
+            "--single-select-option-id",
+            option_id,
+        ],
+        gh_user,
+    )
+    return {"projectUrl": proj_meta.get("url"), "itemId": item_id, "column": status}
+
+
 def cmd_add(cfg: dict, args) -> int:
     world_key, gh_user, proj_key, proj = resolve_project(cfg, args.project, args.world)
     repo = proj["repo"]
@@ -141,6 +173,7 @@ def cmd_add(cfg: dict, args) -> int:
     for extra in args.label or []:
         gh_args.extend(["--label", extra])
     url = run_gh(gh_args, gh_user)
+    board_sync = sync_issue_to_project(cfg["worlds"][world_key], url, args.status)
     print(json.dumps({
         "world": world_key,
         "project": proj_key,
@@ -148,6 +181,7 @@ def cmd_add(cfg: dict, args) -> int:
         "status": args.status,
         "title": args.title,
         "url": url,
+        "githubProject": board_sync,
     }, indent=2))
     return 0
 
@@ -182,6 +216,7 @@ def cmd_move(cfg: dict, args) -> int:
         if args.comment:
             run_gh(["issue", "comment", issue_num, "-R", repo, "--body", args.comment], gh_user)
 
+    board_sync = sync_issue_to_project(cfg["worlds"][world_key], info["url"], args.status)
     print(json.dumps({
         "world": world_key,
         "project": proj_key,
@@ -189,7 +224,28 @@ def cmd_move(cfg: dict, args) -> int:
         "issue": int(issue_num),
         "status": args.status,
         "url": info.get("url"),
+        "githubProject": board_sync,
     }, indent=2))
+    return 0
+
+
+def cmd_sync_projects(cfg: dict, args) -> int:
+    stale_days = int(cfg.get("staleDays", 14))
+    synced = 0
+    for world_key, world in cfg.get("worlds", {}).items():
+        if args.world != "all" and world_key != args.world:
+            continue
+        if not world.get("githubProject"):
+            print(f"Skipped {world_key}: no githubProject configured")
+            continue
+        gh_user = world["ghUser"]
+        for proj_key, proj in world.get("projects", {}).items():
+            cards = fetch_repo_issues(world_key, gh_user, proj_key, proj, stale_days)
+            for c in cards:
+                sync_issue_to_project(world, c["url"], c["status"])
+                synced += 1
+                print(f"Synced {world_key}:{proj_key} #{c['number']} -> {c['status']} ({c['title']})")
+    print(f"Total synced: {synced}")
     return 0
 
 
@@ -387,6 +443,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_view.add_argument("--world", choices=["work", "personal", "all"], default="all")
     p_view.add_argument("--format", choices=["md", "json", "html"], default="md")
     p_view.add_argument("--out", help="Optional output file path for HTML")
+
+    p_sync = sub.add_parser("sync-projects", help="Sync open issues to configured GitHub Projects v2 boards")
+    p_sync.add_argument("--world", choices=["work", "personal", "all"], default="all")
     return parser
 
 
@@ -400,6 +459,7 @@ def main() -> int:
         "add": cmd_add,
         "move": cmd_move,
         "view": cmd_view,
+        "sync-projects": cmd_sync_projects,
     }
     return handlers[args.command](cfg, args)
 

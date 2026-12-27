@@ -29,12 +29,14 @@ When Ansley drops multiple ideas or tasks in one message (including mixed Work a
 4. **Adversary check -> Needs Review:** Before moving a consequential card to `needs-review`, run a blind critique on a different model family. Post the concise summary, PR/file links, and any unresolved dissent on the issue, then move to `needs-review`.
 5. **Confirm receipt in mobile format:** Return a 60-second summary listing what went into **Backlog**, what is now **In Progress** (with `#ID` links), and numbered `1 / 2 / 3` next options.
 
-## Visual Board on Demand
+## Visual Board & Native GitHub Projects Sync
 
-When Ansley asks to see the board, run:
+Every `cos_board.py add` and `cos_board.py move` automatically syncs the issue onto the world's native **GitHub Projects v2 Kanban board** when `githubProject` is configured in `~/.config/ay-skills/cos-boards.json` (run `python scripts/cos_board.py sync-projects --world all` to reconcile existing open issues).
+
+When Ansley asks to see the board inline in T3, run:
 
 ```bash
 python scripts/cos_board.py view --world <work|personal|all> --format html --out <scratch/cos-board.html>
 ```
 
-Then pass that HTML file to T3 Code's `html_preview` and `html_render` so she gets an instant clickable Kanban view right in chat (while the same cards stay live in the GitHub mobile app).
+Then pass that HTML file to T3 Code's `html_preview` and `html_render` so she gets an instant clickable Kanban view right in chat (matching the live boards in the GitHub mobile app).
