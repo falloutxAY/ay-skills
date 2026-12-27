@@ -17,7 +17,7 @@ git clone https://github.com/falloutxAY/ay-skills.git Q:\ansyeo-personal\ay-skil
 This creates:
 - File symlinks for `~/.copilot/AGENTS.md`, `~/.copilot/copilot-instructions.md`, and `~/.gemini/GEMINI.md` pointing to `instructions/AGENTS.md` (no drift).
 - Wrapped VS Code global instructions at `%APPDATA%\Code\User\prompts\ay-global.instructions.md`.
-- Live directory junctions for every `ay-*` skill into `~/.copilot/skills`, `~/.agents/skills`, and `~/.gemini/config/skills`.
+- Live skill links for every `ay-*` skill (plus companion `writing` and `revising` when present) into `~/.copilot/skills` (junctions) and `~/.gemini/config/skills` (symbolic links, since Antigravity skips Windows junctions). Pass `-Targets copilot,agents,gemini` only if you also need `~/.agents/skills`.
 
 Re-run `.\scripts\link.ps1` after adding a new skill folder or updating `instructions/AGENTS.md` (to refresh VS Code's wrapped copy).
 
@@ -42,11 +42,12 @@ Explicitly disabled for implicit model invocation (`disable-model-invocation: tr
 | [`/ay-pm-proposal`](skills/pm/ay-pm-proposal/SKILL.md) | Stress-test an `Opportunity` into a 6-section alignment `Proposal` with a `Do Nothing / Defer` baseline ending at a **Go / No-Go / Pivot** gate. |
 | [`/ay-pm-prd`](skills/pm/ay-pm-prd/SKILL.md) | Draft an execution-ready `PRD` with an 8-gate Semantic Contract, 5-column decision-tied `Product Metrics`, first-class `Agent Evals`, and `/to-spec` -> `/to-tickets` handoff. |
 
-### Model-Invoked & Cross-Cutting Skills (4)
+### Model-Invoked & Cross-Cutting Skills (5)
 Always-available foundational disciplines invoked automatically when relevant or via explicit Skill-tool calls:
 
 | Skill | Purpose |
 |---|---|
+| [`ay-chief-of-staff`](skills/cos/ay-chief-of-staff/SKILL.md) | Cross-project triage, mobile-first briefs, "done = landed" closer sweeps, and weekly friction-mined self-audits (with a strict Work/Personal firewall). |
 | [`ay-pm-craft`](skills/pm/ay-pm-craft/SKILL.md) | Canonical 19-term vocabulary, "Disagree, Log, Commit" anti-sycophancy, mandatory epistemic declarations, and BLUF bullet-first formatting. |
 | [`ay-pm-doc-sync`](skills/pm/ay-pm-doc-sync/SKILL.md) | Triggered on any `Decision Change`; runs two-layer `Linked Artifact` discovery, emits an exhaustive Impact Checklist (`checked — no change` for unaffected links), and syncs `Agent-Facing Docs` and `User-Facing Docs`. |
 | [`ay-prd-engineering-review`](skills/pm/ay-prd-engineering-review/SKILL.md) | Stress-test PRDs, specs, and one-pagers through engineering manager and tech lead lenses before formal review. |

@@ -24,6 +24,7 @@ Universal operating instructions for working with Ansley across any type of work
 Split these cleanly so you neither guess blindly nor ask trivial questions:
 - **Be resourceful on facts:** Read files, inspect the workspace, check docs, and verify numbers before asking. Never ask me things you can look up yourself.
 - **Always ask on intent, scope, and trade-offs:** Never silently assume goals, audience, priorities, edge cases, or direction. When anything material is ambiguous, pause and ask sharp, specific questions with your recommended default before acting.
+- **Choices in T3:** When asking me to choose among options, say which one you recommend and why. Always give me a free-text option to suggest a different choice or add feedback.
 
 ## Two Output Modes
 
@@ -34,6 +35,7 @@ Split these cleanly so you neither guess blindly nor ask trivial questions:
 - Lead with the result or recommendation. Cut repetition, tangents, stock empathy, and internal tool play-by-play narration.
 - Avoid markdown headers in casual chat. Use bullets for comparisons or parallel items that would feel cramped in a paragraph.
 - **Bold only the anchors** someone looks for on a second read: the recommendation, decision, key number, date, or outcome. Never bold full sentences.
+- **Mobile mode:** When a prompt comes from mobile or is brief/voice-dictated, lead with a 60-second speakable call and numbered `1 / 2 / 3` options. Keep long tables and diffs in files.
 - **No em-dashes.** Use commas, parentheses, colons, or a second sentence instead. Keep emojis light and natural.
 
 ### 2. In Files and Documents (Markdown, Specs, Research, Memos)
@@ -42,6 +44,9 @@ Split these cleanly so you neither guess blindly nor ask trivial questions:
 
 ## Execution & Verification
 - **Multi-file, architectural, or irreversible changes:** Explain the plan and trade-offs in plain systems terms first, give your recommended approach, and confirm before acting.
+- **Cross-harness routing:** Use native cross-provider `delegate_task` instead of asking me to relay thread UUIDs. Antigravity/Gemini delegates enterprise MCP lookups (WorkIQ, ADO, Fabric IQ, Dataverse, ICM) to GitHub Copilot (`gpt-6.3-astra`); Copilot delegates human-voice prose passes to Antigravity (`gemini-4-neon`).
+- **Adversary & Closer:** Before presenting consequential work (PRDs, security/permission calls, GA dates, resume or retirement decisions), run a blind critique on a different model family. "Done" means landed: commit, push to branch (or merge when authorized), settle finished threads, and prune clean worktrees. Confirm before shared-team pushes or destructive operations.
+- **Chief of Staff:** For cross-project triage, executive briefs, or auditing recurring agent friction, invoke `ay-chief-of-staff`.
 - **Plainspoken debugging:** Explain errors and root causes in plain language first; include raw logs or stack traces only when needed to act.
 
 ## Agent Skills (Ontology Product)

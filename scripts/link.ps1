@@ -7,7 +7,7 @@ skills take effect immediately without drift or re-copying.
 [CmdletBinding()]
 param(
     [ValidateSet("copilot", "agents", "gemini")]
-    [string[]]$Targets = @("copilot", "agents", "gemini"),
+    [string[]]$Targets = @("copilot", "gemini"),
 
     [switch]$DryRun,
 
@@ -28,6 +28,15 @@ $skillDirs = Get-ChildItem -Path $skillsSourceDir -Directory | ForEach-Object {
     Get-ChildItem -Path $_.FullName -Directory | Where-Object {
         Test-Path (Join-Path $_.FullName "SKILL.md")
     }
+}
+
+$companionWritingSkills = Join-Path (Split-Path -Parent $repoRoot) "writing-ai-skills\skills"
+if (Test-Path $companionWritingSkills) {
+    $skillDirs = @($skillDirs) + @(
+        Get-ChildItem -Path $companionWritingSkills -Directory | Where-Object {
+            Test-Path (Join-Path $_.FullName "SKILL.md")
+        }
+    )
 }
 
 function Set-FileSymlink {
@@ -61,8 +70,12 @@ function Remove-RepoLink {
     Write-Host "Removed link: $Path"
 }
 
-function Sync-SkillJunctions {
-    param([string]$DestinationSkillsRoot)
+function Sync-SkillLinks {
+    param(
+        [string]$DestinationSkillsRoot,
+        [ValidateSet("Junction", "SymbolicLink")]
+        [string]$LinkType = "Junction"
+    )
     if (-not $DryRun -and -not $Unlink) {
         New-Item -ItemType Directory -Force -Path $DestinationSkillsRoot | Out-Null
     }
@@ -73,7 +86,7 @@ function Sync-SkillJunctions {
             continue
         }
         if ($DryRun) {
-            Write-Host "[DryRun] Junction skill '$($skill.Name)': $destSkillDir -> $($skill.FullName)"
+            Write-Host "[DryRun] $LinkType skill '$($skill.Name)': $destSkillDir -> $($skill.FullName)"
             continue
         }
         if (Test-Path $destSkillDir) {
@@ -84,8 +97,8 @@ function Sync-SkillJunctions {
                 Remove-Item -Path $destSkillDir -Recurse -Force
             }
         }
-        New-Item -ItemType Junction -Path $destSkillDir -Target $skill.FullName | Out-Null
-        Write-Host "Linked skill: $destSkillDir -> $($skill.FullName)"
+        New-Item -ItemType $LinkType -Path $destSkillDir -Target $skill.FullName | Out-Null
+        Write-Host "Linked skill ($LinkType): $destSkillDir -> $($skill.FullName)"
     }
 }
 
@@ -105,15 +118,16 @@ foreach ($target in $Targets) {
                 Set-Content -Path $copilotFile -Value ($header + $body) -Encoding UTF8 -NoNewline
                 Write-Host "Synced VS Code global instructions: $copilotFile"
             }
-            Sync-SkillJunctions -DestinationSkillsRoot (Join-Path $env:USERPROFILE ".copilot\skills")
+            Sync-SkillLinks -DestinationSkillsRoot (Join-Path $env:USERPROFILE ".copilot\skills") -LinkType Junction
         }
         "agents" {
-            Sync-SkillJunctions -DestinationSkillsRoot (Join-Path $env:USERPROFILE ".agents\skills")
+            Sync-SkillLinks -DestinationSkillsRoot (Join-Path $env:USERPROFILE ".agents\skills") -LinkType Junction
         }
         "gemini" {
             $dest = Join-Path $env:USERPROFILE ".gemini\GEMINI.md"
             if ($Unlink) { Remove-RepoLink -Path $dest } else { Set-FileSymlink -Source $agentsFile -Destination $dest }
-            Sync-SkillJunctions -DestinationSkillsRoot (Join-Path $env:USERPROFILE ".gemini\config\skills")
+            # Antigravity discovers SymbolicLinks and real dirs, but skips Windows Junctions.
+            Sync-SkillLinks -DestinationSkillsRoot (Join-Path $env:USERPROFILE ".gemini\config\skills") -LinkType SymbolicLink
         }
     }
 }

@@ -1,0 +1,5 @@
+interface:
+  display_name: Chief of Staff
+  short_description: Cross-project triage, mobile briefs, landing open loops, and weekly self-audits of recurring agent friction.
+policy:
+  allow_implicit_invocation: true
