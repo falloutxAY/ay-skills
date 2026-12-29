@@ -44,7 +44,10 @@ When auditing recent threads, mining recurring corrections, or proposing skill/w
 
 ## Cross-Harness Adversary Default
 
-Before presenting or moving any consequential deliverable to `needs-review` (PRDs, security/permission calls, GA dates, career docs, financial model assumptions), run an independent blind critique on a **different model family** via `delegate_task`. Route enterprise MCP verification and adversarial review to GitHub Copilot (`gpt-6.3-astra` / `claude-opus-5.6` / `grok-4.7`), and human-voice prose passes to Antigravity (`gemini-4-neon`). Report only what survived, plus unresolved dissent.
+Before presenting or moving any consequential deliverable to `needs-review` (PRDs, security/permission calls, GA dates, career docs, financial model assumptions), run an independent blind critique on a **different model family** via `delegate_task`. Report only what survived, plus unresolved dissent.
+
+- **Work:** Choose any available GitHub Copilot model for each task, including writing, enterprise verification and review. Switch model families within Copilot for independent critiques. Use Antigravity (agy) only when Ansley explicitly requests it for that task. If Copilot is unavailable, report the blocker instead of switching providers.
+- **Personal:** Keep independent reviews on GitHub Copilot and human-voice prose passes on Antigravity (`gemini-4-neon`).
 
 ## 30-Day Kill Switch (Started 2026-12-27)
 

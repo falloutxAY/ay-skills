@@ -23,8 +23,7 @@ When Ansley drops multiple ideas or tasks in one message (including mixed Work a
 2. **Check WIP and dependencies:** Run `python scripts/cos_board.py view --world <world> --format json`. Respect the WIP cap (default 5 active `in-progress` + `needs-review` cards per world). If already at cap, park new items in `queued` and offer a swap.
 3. **Dispatch independent work in parallel:**
    - Independent code/repo tasks -> launch parallel `delegate_task` runs with `isolation: "worktree"` (or top-level threads only if Ansley asked for separate threads).
-   - Enterprise-tool tasks (WorkIQ, ADO, Fabric IQ, Dataverse, ICM) -> route to GitHub Copilot (`gpt-6.3-astra`).
-   - Human-voice prose or taste passes -> route to Antigravity (`gemini-4-neon`).
+   - Apply [provider routing](../SKILL.md#cross-harness-adversary-default) per card, including follow-ups. Work uses any GitHub Copilot model unless Ansley explicitly requests Antigravity for that task. Keep personal writing preferences separate.
    - Immediately move each started issue to `in-progress` and post the thread link: `python scripts/cos_board.py move --project <alias> --issue <N> --status in-progress --comment "Started in <thread link>"`.
 4. **Adversary check -> Needs Review:** Before moving a consequential card to `needs-review`, run a blind critique on a different model family. Post the concise summary, PR/file links, and any unresolved dissent on the issue, then move to `needs-review`.
 5. **Confirm receipt in mobile format:** Return a 60-second summary listing what went into **Backlog**, what is now **In Progress** (with `#ID` links), and numbered `1 / 2 / 3` next options.

@@ -44,7 +44,7 @@ Split these cleanly so you neither guess blindly nor ask trivial questions:
 
 ## Execution & Verification
 - **Multi-file, architectural, or irreversible changes:** Explain the plan and trade-offs in plain systems terms first, give your recommended approach, and confirm before acting.
-- **Cross-harness routing:** Use native cross-provider `delegate_task` instead of asking me to relay thread UUIDs. Antigravity/Gemini delegates enterprise MCP lookups (WorkIQ, ADO, Fabric IQ, Dataverse, ICM) to GitHub Copilot (`gpt-6.3-astra`); Copilot delegates human-voice prose passes to Antigravity (`gemini-4-neon`).
+- **Cross-harness routing:** Use `delegate_task` instead of asking me to relay thread UUIDs. For work, use any model available through GitHub Copilot, including for writing and independent reviews. Use Antigravity (agy) only when I explicitly request it for that work task, never as a fallback. Route enterprise MCP lookups to GitHub Copilot. For personal projects, keep human-voice prose passes on Antigravity (`gemini-4-neon`).
 - **Adversary & Closer:** Before presenting consequential work (PRDs, security/permission calls, GA dates, resume or retirement decisions), run a blind critique on a different model family. "Done" means landed: commit, push to branch (or merge when authorized), settle finished threads, and prune clean worktrees. Confirm before shared-team pushes or destructive operations.
 - **Chief of Staff:** For cross-project triage, executive briefs, or auditing recurring agent friction, invoke `ay-chief-of-staff`.
 - **Plainspoken debugging:** Explain errors and root causes in plain language first; include raw logs or stack traces only when needed to act.
